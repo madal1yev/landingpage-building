@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Bed, Bath, Maximize, Heart, Eye } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import SectionTitle from '../components/SectionTitle';
+import Viewer360 from '../components/Viewer360';
 
 const properties = [
   { id: 1, title: 'Luxury Downtown Apartment', price: '$450,000', location: 'Toshkent, Yunusobod', rooms: 4, bathrooms: 2, area: '180 m²', status: 'Sotiladi', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80', badge: 'Premium' },
@@ -14,11 +15,35 @@ const properties = [
 ];
 
 export default function RealEstate() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [favorites, setFavorites] = useState([]);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [selectedProperty, setSelectedProperty] = useState(null);
 
   const toggleFavorite = (id) => {
     setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
+  };
+
+  const openViewer = (property) => {
+    setSelectedProperty(property);
+    setViewerOpen(true);
+  };
+
+  const closeViewer = () => {
+    setViewerOpen(false);
+    setSelectedProperty(null);
+  };
+
+  const getPropertyImages = (property) => {
+    const baseImages = [
+      property.image,
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80',
+    ];
+    return baseImages;
   };
 
   return (
@@ -53,11 +78,9 @@ export default function RealEstate() {
                 <div className="absolute top-4 right-4 space-y-2">
                   <button
                     onClick={(e) => { e.stopPropagation(); toggleFavorite(property.id); }}
-                    className={`w-10 h-10 rounded-xl backdrop-blur-sm flex items-center justify-center transition-all duration-300 cursor-pointer ${
-                      favorites.includes(property.id) ? 'bg-red-500 text-white' : 'bg-white/80 text-gray-700 hover:bg-white'
-                    }`}
+                    className="w-10 h-10 rounded-xl backdrop-blur-sm flex items-center justify-center transition-all duration-300 cursor-pointer bg-white/80 text-gray-700 hover:bg-white"
                   >
-                    <Heart className={`w-4 h-4 ${favorites.includes(property.id) ? 'fill-white' : ''}`} />
+                    <Heart className="w-4 h-4" />
                   </button>
                 </div>
 
@@ -82,7 +105,10 @@ export default function RealEstate() {
 
                 <div className="flex items-center justify-between pt-3 border-t border-base-200/30">
                   <p className="text-xl font-bold gradient-text">{property.price}</p>
-                  <button className="flex items-center gap-1.5 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-medium rounded-xl hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-all duration-300 cursor-pointer">
+                  <button
+                    onClick={() => openViewer(property)}
+                    className="flex items-center gap-1.5 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-medium rounded-xl hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-all duration-300 cursor-pointer"
+                  >
                     <Eye className="w-4 h-4" />
                     {t('realEstate.viewDetails')}
                   </button>
@@ -92,6 +118,16 @@ export default function RealEstate() {
           ))}
         </div>
       </div>
+
+      {/* 360 Viewer Modal */}
+      {selectedProperty && (
+        <Viewer360
+          show={viewerOpen}
+          onClose={closeViewer}
+          title={selectedProperty.title}
+          images={getPropertyImages(selectedProperty)}
+        />
+      )}
     </section>
   );
 }

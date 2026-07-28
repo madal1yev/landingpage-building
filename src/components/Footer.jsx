@@ -15,6 +15,8 @@ export default function Footer() {
     if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setSubscribed(true);
       setEmail('');
+      // Open Telegram channel in new tab
+      window.open('https://t.me/stackforge_dev', '_blank', 'noopener noreferrer');
       setTimeout(() => setSubscribed(false), 3000);
     }
   };

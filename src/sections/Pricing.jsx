@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -114,18 +115,22 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <motion.button
+              <motion.div
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                  plan.featured
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white hover:shadow-lg hover:shadow-blue-500/25'
-                    : 'glass border border-base-200/30 text-base-content hover:bg-base-200/30'
-                }`}
               >
-                {lang === 'uz' ? 'Boshlash' : lang === 'ru' ? 'Начать' : 'Get Started'}
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+                <Link
+                  to="/contact"
+                  className={`group w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                    plan.featured
+                      ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white hover:shadow-lg hover:shadow-blue-500/25'
+                      : 'glass border border-base-200/30 text-base-content hover:bg-base-200/30'
+                  }`}
+                >
+                  {lang === 'uz' ? 'Boshlash' : lang === 'ru' ? 'Начать' : 'Get Started'}
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
             </motion.div>
           ))}
         </div>
