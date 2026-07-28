@@ -139,7 +139,7 @@ export default function Viewer360({ show, onClose, title, image, propertyIndex =
                 <motion.div
                   className="w-[200%] h-full flex items-center"
                   animate={{
-                    x: `${-((position % 100) + 100) % 100}%`,
+                    x: `${-position}%`,
                     scale: zoom,
                   }}
                   transition={{
