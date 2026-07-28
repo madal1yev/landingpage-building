@@ -139,7 +139,8 @@ export default function Viewer360({ show, onClose, title, image, propertyIndex =
                 <motion.div
                   className="w-[200%] h-full flex items-center"
                   animate={{
-                    x: `${position % 100}%`,
+                    x: `${-((position % 100) + 100) % 100}%`,
+                    scale: zoom,
                   }}
                   transition={{
                     x: {
@@ -147,10 +148,11 @@ export default function Viewer360({ show, onClose, title, image, propertyIndex =
                       ease: isDragging ? 'linear' : [0.25, 0.46, 0.45, 0.94],
                       duration: isDragging ? 0 : 0.5,
                     },
-                  }}
-                  style={{
-                    transform: `translateX(${position % 100}%) scale(${zoom})`,
-                    transition: isDragging ? 'none' : 'transform 0.3s ease-out',
+                    scale: {
+                      type: 'spring',
+                      stiffness: 300,
+                      damping: 30,
+                    },
                   }}
                 >
                   {/* Main panoramic scene */}

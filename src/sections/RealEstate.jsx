@@ -24,8 +24,8 @@ export default function RealEstate() {
     setFavorites(prev => prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]);
   };
 
-  const openViewer = (property) => {
-    setSelectedProperty(property);
+  const openViewer = (property, index) => {
+    setSelectedProperty({ ...property, index });
     setViewerOpen(true);
   };
 
@@ -99,7 +99,7 @@ export default function RealEstate() {
                 <div className="flex items-center justify-between pt-3 border-t border-base-200/30">
                   <p className="text-xl font-bold gradient-text">{property.price}</p>
                   <button
-                    onClick={() => openViewer(property)}
+                    onClick={() => openViewer(property, i)}
                     className="flex items-center gap-1.5 px-4 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-medium rounded-xl hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-all duration-300 cursor-pointer"
                   >
                     <Eye className="w-4 h-4" />
@@ -119,6 +119,7 @@ export default function RealEstate() {
           onClose={closeViewer}
           title={selectedProperty.title}
           image={getPropertyImages(selectedProperty)}
+          propertyIndex={selectedProperty.index}
         />
       )}
     </section>
