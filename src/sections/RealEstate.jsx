@@ -35,15 +35,8 @@ export default function RealEstate() {
   };
 
   const getPropertyImages = (property) => {
-    const baseImages = [
-      property.image,
-      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
-      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80',
-    ];
-    return baseImages;
+    // Return a single high-quality image for 3D rotation
+    return property.image;
   };
 
   return (
@@ -125,7 +118,7 @@ export default function RealEstate() {
           show={viewerOpen}
           onClose={closeViewer}
           title={selectedProperty.title}
-          images={getPropertyImages(selectedProperty)}
+          image={getPropertyImages(selectedProperty)}
         />
       )}
     </section>
